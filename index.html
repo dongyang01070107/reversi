@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17191d">
+  <title>黑白棋｜鋼琴社琴房</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>鋼琴社琴房</a>
+    <span class="issue"><span class="tiny-dot"></span> 棋藝練習室</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div class="eyebrow"><span class="line"></span> GAME 04 <span class="slash">/</span> BOARD GAMES</div>
+      <h1 id="title">黑白棋 <span>Reversi</span></h1>
+      <p>黑白琴鍵間，展開一場翻轉對弈。</p>
+    </section>
+    <section class="game-shell" aria-label="黑白棋遊戲">
+      <div class="board-area">
+        <div class="board-wrap">
+          <div class="coordinates top-coords" aria-hidden="true"></div>
+          <div class="coordinates side-coords" aria-hidden="true"></div>
+          <div id="board" class="board" aria-label="八乘八黑白棋棋盤"></div>
+        </div>
+        <div class="legend"><span class="hint-symbol"></span> 圈點標示目前可落子的位置</div>
+      </div>
+      <aside class="panel">
+        <div class="panel-label"><span class="tiny-dot"></span> 對局控制</div>
+        <h2 id="mode-title">選擇對戰方式</h2>
+        <p class="muted" id="mode-description">兩位玩家共用一台裝置，或透過房間代碼連線對戰。</p>
+        <div id="home-actions" class="home-actions">
+          <label class="nickname-label" for="nickname">你的暱稱</label>
+          <input id="nickname" maxlength="20" autocomplete="nickname" placeholder="輸入暱稱">
+          <button id="host" class="primary">開房 <span aria-hidden="true">↗</span></button>
+          <div class="join-row"><input id="room-code" maxlength="4" aria-label="四碼房間代碼" placeholder="輸入 4 碼代碼"><button id="join" class="secondary">加入房間</button></div>
+          <button id="local" class="secondary">同一台練習</button>
+        </div>
+        <div id="room-invite" class="room-invite" hidden><span>房間代碼</span><strong id="room-value"></strong><button id="copy-link" class="secondary">複製邀請連結</button></div>
+        <div class="status" aria-live="polite">
+          <div class="status-caption">目前回合</div>
+          <div class="turn-line"><span id="turn-disc" class="disc black"></span><strong id="turn">黑方先手</strong></div>
+          <div id="notice" class="notice"></div>
+        </div>
+        <div class="scores">
+          <div><span><i class="mini black"></i> 黑方</span><strong id="black-score">2</strong></div>
+          <div><span><i class="mini white"></i> 白方</span><strong id="white-score">2</strong></div>
+        </div>
+        <button id="start" class="primary" hidden>開始同一台練習 <span aria-hidden="true">→</span></button>
+        <button id="again" class="primary" hidden>再來一局 <span aria-hidden="true">↻</span></button>
+        <button id="back" class="secondary" hidden>回首頁</button>
+        <details>
+          <summary>遊戲規則</summary>
+          <ol>
+            <li>黑方先下，兩方輪流落子。</li>
+            <li>橫、直或斜線夾住對方棋子，即可落子並翻面。</li>
+            <li>無合法位置時自動跳過。</li>
+            <li>雙方都無法落子時結算，棋子多者獲勝，同數為和局。</li>
+          </ol>
+        </details>
+      </aside>
+    </section>
+  </main>
+  <footer><span>視傳四勤 121253015 陳冬昀</span><a href="#" id="source">原始碼</a></footer>
+  <script type="module" src="./ui.js"></script>
+</body>
+</html>
