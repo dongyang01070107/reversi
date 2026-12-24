@@ -135,7 +135,6 @@ $('again').addEventListener('click',()=>{myReady=true;$('again').hidden=true;$('
 $('back').addEventListener('click',()=>{net?.destroy();net=null;showHome();});
 $('copy-link').addEventListener('click',async()=>{const url=new URL(location.href);url.search='';url.searchParams.set('room',$('room-value').textContent);try{await navigator.clipboard.writeText(url.href);$('copy-link').textContent='已複製邀請連結';}catch{$('notice').textContent=url.href;}});
 $('home').addEventListener('click',e=>{e.preventDefault();if(mode==='online')return;showHome();});
-$('source').addEventListener('click',e=>{e.preventDefault();$('notice').textContent='原始碼連結尚未設定';});
 showHome();
 const autoRoom=new URLSearchParams(location.search).get('room');
 if(autoRoom){$('room-code').value=autoRoom.toUpperCase();$('nickname').value='白方';$('join').click();}

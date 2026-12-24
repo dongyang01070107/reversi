@@ -2,6 +2,8 @@
 
 作者：視傳四勤 121253015 陳冬昀
 
+[遊戲網站](https://dongyang01070107.github.io/reversi/) · [GitHub 原始碼](https://github.com/dongyang01070107/reversi)
+
 八乘八黑白棋遊戲，支援同一台裝置練習與透過房間代碼連線對戰。
 
 ## 遊戲規則
@@ -36,6 +38,7 @@ npm start
 | `game.test.js` | 遊戲規則的 Node.js 測試。 |
 | `package.json` | Node.js 模組設定與 `start`、`test` 指令。 |
 | `README.md` | 遊戲說明與訊息格式。 |
+| `.gitignore` | 排除本機環境設定、記錄與依賴目錄。 |
 
 ### 開房方當裁判
 
